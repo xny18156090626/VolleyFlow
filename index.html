@@ -68,10 +68,12 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 .sheet h2{border-bottom:1px solid #bccce1;padding-bottom:3mm;font-size:17pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet{position:relative}
 .sheet h2{text-align:right;font-size:14pt;margin:0 0 2mm;padding-bottom:2mm;line-height:7mm}
-.sheet h2 i{float:left;font:italic bold 15pt/7mm Arial;color:#8394ad;margin-right:6mm}
+.sheet h2{display:grid;grid-template-columns:40mm minmax(0,1fr) 40mm;align-items:center}
+.sheet h2 span{text-align:center;font-size:12pt;line-height:5mm;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sheet h2 i{text-align:left;font:italic bold 15pt/7mm Arial;color:#8394ad;margin-right:6mm}
 .sheet .pdf-credit{position:absolute;bottom:0;right:0;color:#8492a6;font:10pt/5mm Arial}
 .sheet .pdf-credit b{color:#657997}
-.sheet .comparison{height:166mm}
+.sheet .comparison{height:163mm}
 .sheet .board .zone{color:transparent;font-size:0}
 .comparison{display:grid;grid-template-columns:40% 60%;align-items:center;height:168mm;text-align:center}
 .comparison.one{grid-template-columns:50% 50%}
@@ -131,4 +133,4 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 <div id=saveState role=status hidden></div><dialog id=modal></dialog><article id=paper></article>
 
 
-<script src="assets/app-b1b21b876eb2fe.js"></script></body></html>
+<script src="assets/app-6f1b94d9d1ea35.js"></script></body></html>
