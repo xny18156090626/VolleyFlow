@@ -1,0 +1,126 @@
+<!doctype html><html lang=zh><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VolleyFlow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#152941;font:15px "Microsoft Yahei",sans-serif}header,nav,main,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{background:#11283c;color:white;padding:16px 4%}strong{font-size:21px;margin-right:auto}button,select,input,textarea{font:inherit;border:1px solid #d5dfe5;background:white;color:inherit;padding:9px 12px;border-radius:9px;cursor:pointer}button:hover{border-color:#169686}header button{background:#213c51;border:0}button.on,.cta{background:#08796e;color:white;border-color:transparent}header .cta{background:#73edcd;color:#11283c}main{max-width:1320px;margin:22px auto;align-items:stretch;display:grid;grid-template-columns:205px 1fr 280px;padding:0 20px;gap:18px}section,aside,dialog{background:white;border:1px solid #dae3e7;border-radius:17px;padding:19px}h3{font-size:16px;margin:5px 0 14px}p{line-height:1.75}small,.muted{color:#586e80;line-height:1.8}aside button,aside select{width:100%;margin-bottom:7px}hr{border:0;border-top:1px solid #e2eaee;margin:19px 0}nav{justify-content:center}nav button{border:0;background:#eff4f6}#stage{background:#105967;padding:24px 0 11px;margin:16px 0;border-radius:14px}
+.field{width:min(79%,51vh);margin:auto;position:relative;aspect-ratio:1;box-sizing:content-box;border:3px solid white;background:linear-gradient(#ffc28d 33.1%,white 33.1% 33.8%,#f4a66d 33.8%);container-type:inline-size;touch-action:none}
+.field:before{content:"";position:absolute;left:-4%;width:108%;top:-10px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 1px,#ffffff55 1px 5px);border-top:2px solid white}
+.dot,.pin{position:absolute;transform:translate(-50%,-50%);width:13cqw;height:13cqw;border-radius:50%;display:grid;place-items:center;font:bold 4.4cqw Arial;color:white;border:2px solid white;box-shadow:0 3px 6px #14223035;user-select:none;cursor:grab}
+.dot i{position:absolute;right:-13%;top:-12%;font:700 3.2cqw Arial;background:white;color:#123;border-radius:60%;padding:3% 12%}
+.pick{outline:3px solid #062333;z-index:3}.bad{outline:4px solid #ed1636}.pin{background:#15294199;border-style:dashed;pointer-events:none}.zone{text-align:center;height:10cqh;color:white;font-size:12px;line-height:2.8;height:38px}
+#info{line-height:1.9}.good{color:#007569}.warn{color:#c12a39}dialog{width:min(94%,550px);color:inherit}dialog::backdrop{background:#10263899}textarea{width:100%;height:95px}label{display:inline-block;padding:6px}input[type=text]{width:110px}article{display:none}
+@media(max-width:960px){main{grid-template-columns:160px 1fr}aside:last-child{grid-column:1/-1}}@media(max-width:620px){main{display:flex;flex-direction:column;padding:0 6px}aside button{width:auto}.field{width:85%}section,aside{padding:12px}header button{font-size:13px}}
+@page{size:A4 landscape;margin:9mm}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,main,dialog{display:none!important}article{display:block}.sheet{break-after:page}.sheet:last-child{break-after:auto}.line{display:flex;gap:4mm}.mini{width:52mm;text-align:center;font-size:12px}.field{width:44mm;border-width:1px}.field:before{top:-4px;height:2px}.dot{border-width:1px;box-shadow:none}.board{background:#105967;padding:6px 0 0}.zone{height:19px;line-height:18px;font-size:9px}.sheet h3{margin:9px 0}.sheet h2{margin:0 0 6px}.sheet p{font-size:12px;margin:4px 0}}
+#stage{padding-top:32px}.zone{height:13cqw}.board{container-type:inline-size}.dot{white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid .field{width:82%}.grid .board{background:#105967;padding:19px 0 0;border-radius:8px}.grid .zone{font-size:0}.grid>div{cursor:pointer}dialog.wide{width:min(96vw,1060px)}dialog button{margin:3px}input,select{max-width:100%}.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}#stage{container-type:inline-size}#stage .zone{height:clamp(60px,8vh,90px)}@media print{.line{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}.mini{width:auto}.field{width:58mm}.zone{height:10mm}.board{padding-top:2mm}.sheet h3{margin:1mm}.sheet h2{font-size:17px}.sheet{break-inside:avoid}} .entry{display:grid;grid-template-columns:1.4fr 1.6fr 1fr;align-items:center;gap:12px;margin-top:9px}.entry input[type=text]{width:100%;min-width:0;padding:7px 10px;background:#f6f9fb}.entry input:focus{outline:2px solid #089586}dialog{padding:24px;box-shadow:0 18px 80px #09283b30}dialog h3{font-size:20px}dialog input{accent-color:#08796e}aside button{padding:8px}button{transition:background .15s}#stage{background:linear-gradient(130deg,#146677,#084757)} strong{letter-spacing:2px;font-weight:600}body{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}.roster{width:min(96vw,840px)}.roster table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.roster td,.roster th{padding:6px;border-bottom:1px solid #e4ebef}.roster th{background:#eff5f6;color:#46616c;font-size:14px;position:sticky;top:0}.roster td input[type=text]{width:124px}.roster td input.number{width:70px}.roster td label{padding:4px;cursor:pointer;font-size:14px}.roster td button{border:0;color:#a43142}.roster footer{display:flex;align-items:center;margin-top:14px}.roster footer button:last-child{margin-left:auto}.roster td select{width:120px}.roster input:focus{outline:2px solid teal}
+
+@media screen{
+body{background:#eef2f9;color:#182d4c;font-size:14px}
+header{background:#101f40;padding:14px max(3%,calc((100% - 1280px)/2));gap:6px}
+strong{display:flex;align-items:center;gap:12px;letter-spacing:0}
+strong em{font:italic 800 25px "Segoe UI",sans-serif;letter-spacing:-1px}
+strong span{font-size:15px;letter-spacing:2px;color:#d0def7;border-left:1px solid #516282;padding-left:15px}
+header button{background:transparent;color:#e3ebfc}header button:hover{background:#293d61}header .cta{background:#ffcf52;color:#162542;font-weight:700;margin-left:8px}
+section,aside{box-shadow:0 5px 18px #19356408;border-color:#dfe6ef}
+button,select{border-color:#dce4ef}button:hover{background:#edf3ff;border-color:#aac1f7}
+button.on,.cta{background:#265acd;color:white}
+#left h3:first-of-type,#info h3{font-size:19px;margin:5px 0 14px}
+#left hr~button{text-align:left;border:0;background:#f5f7fb;padding-left:13px}
+#left hr~button:hover,#left hr~button.on{background:#e1ecff;color:#18469f}
+#info select{margin:6px 0 16px;padding:10px;background:#f7f9fd}
+#info button{padding:11px}#info button:last-child{border:0;color:#637590}
+#stage{background:linear-gradient(130deg,#15516b,#113653);border-radius:12px}
+#stage .field{box-shadow:0 8px 28px #081b3538}
+#tabs,#controls{gap:4px}nav button{background:#f0f4fa;padding:9px 15px;font-weight:600}
+#controls button.on{background:#152f56}
+dialog p{color:#455974}dialog b{color:#182d4c}
+@media(min-width:961px){main{grid-template-columns:210px minmax(0,1fr) 246px;margin:16px auto;gap:16px}#stage .field{width:min(82%,calc(92vh - 296px),590px);min-width:min(80%,320px)}}
+@media(max-width:650px){strong{width:100%}nav button,header button{padding:8px}}
+}
+
+[hidden]{display:none!important}header strong{margin-right:12px}#teamNav{margin-right:auto}header button.active{background:#253f6a;box-shadow:inset 0 -3px #ffcf52}
+#club{grid-template-columns:210px minmax(0,1fr)}#detail{width:auto;min-width:0;padding:26px;min-height:65vh}#detail table{margin:16px 0}#detail td input[type=text]:not(.number){width:155px}#detail .empty{text-align:center;padding:12vh 0}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}.card{border:1px solid #dde6ef;border-radius:14px;padding:16px;overflow-wrap:anywhere}.card button{margin-right:5px}.cards>button{background:#edf4ff;color:#265acd;border:1px dashed #91b1ef;min-height:180px}.preview{background:linear-gradient(#fbb881 49%,white 49% 51%,#f5a365 51%);border:6px solid #15516b;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 6px;padding:16px 6px;margin:14px 0;cursor:pointer}.preview span{background:#192f52;color:white;text-align:center;padding:5px;border-radius:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#clubs button{overflow-wrap:anywhere}#detail strong{letter-spacing:0;overflow-wrap:anywhere}#status{margin-left:auto}
+@media(max-width:960px){#club{display:block}#clubs button{width:auto}#clubs hr{margin:6px}}
+@media print{#club{display:none}}
+.swap{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}.swap button{display:block;width:100%;text-align:left;margin:6px 0;overflow-wrap:anywhere}.swap>div{max-height:57vh;overflow:auto}.swap h3{font-size:15px;color:#52627b}#left .planTitle{letter-spacing:0;overflow-wrap:anywhere;margin:0 0 15px}
+@media screen{
+body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100vh}#home{display:block;width:100%;max-width:1020px;margin:auto;padding-block:26px}
+@media(min-width:761px){#home{padding-bottom:calc(26px + clamp(0px, 25vh - 140px, 112px))}}
+#home h1{font-size:clamp(25px,3vw,34px);margin:0 0 24px;letter-spacing:2px}
+.paths,.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.paths button{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;border:0;padding:30px;border-radius:20px;color:white;background:linear-gradient(125deg,#173579,#2c61db);box-shadow:0 8px 22px #17397716}
+.paths button+button{background:linear-gradient(125deg,#103653,#087779)}
+.paths svg:not(.go){width:110px;height:84px;color:#fff;grid-column:2;grid-row:1/4}
+.paths b{font-size:25px;letter-spacing:2px}
+.paths span{line-height:1.8;color:#e0edff}
+
+.paths .go{width:46px;grid-column:1;margin-top:26px}.paths span{margin-top:7px}
+#home h2{font-size:17px;margin:32px 0 14px}
+.quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quick button{display:flex;align-items:center;gap:13px;padding:20px;font-weight:bold;font-size:16px;border-radius:15px;color:#203f81;background:#e1ebff;border:1px solid #cbdbfc}
+.quick button:nth-child(2){color:#115856;background:#d9f3ef;border-color:#bce5df}
+.quick button:last-child{color:#784b12;background:#fff1cf;border-color:#f5dfa8}
+.quick i{margin-left:auto;font:30px/1 Arial}
+.quick svg{width:26px;height:26px}
+#home button:hover{box-shadow:0 6px 20px #122f6026;filter:brightness(1.06)}
+@media(max-width:760px){.paths,.quick{grid-template-columns:1fr;gap:12px}.paths button{padding:20px}.paths svg:not(.go){width:76px;height:60px}.paths b{font-size:21px}.quick button{padding:14px}#home{padding-inline:14px}}
+}
+@media print{
+.sheet{width:100%;height:185mm;break-inside:avoid}
+.sheet h2{border-bottom:1px solid #bccce1;padding-bottom:3mm;font-size:17pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet h2 small{float:right;font:italic bold 14pt Arial;color:#295ac1}
+.comparison{display:grid;grid-template-columns:40% 60%;align-items:center;height:168mm;text-align:center}
+.comparison.one{grid-template-columns:50% 50%}
+.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm 2mm;border-left:1px solid #cbd6e2;align-content:center;height:100%}
+.one .scenes{grid-template-columns:1fr}
+.three .scenes>div:first-child{grid-column:1/-1}
+.sheet .board{width:var(--court,94mm);padding:3mm 0 0;margin:auto;border-radius:2mm}
+.one .board{--court:113mm}
+.scenes .board{--court:66mm}
+.two .scenes .board{--court:78mm}
+.one .scenes .board{--court:113mm}
+.sheet .field{width:84%;border-width:1px}
+.sheet .zone{height:13cqw;line-height:12cqw;font-size:3cqw}
+.sheet h3{margin:0 0 2mm;font-size:12pt}
+.sheet .dot{box-shadow:none}
+}
+</style><link rel="stylesheet" href="assets/mobile.css">
+<link rel="manifest" href="assets/app.webmanifest"><meta name="theme-color" content="#101f40">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VolleyFlow">
+<link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><style>
+#home h1{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#home h1>svg{width:clamp(135px,36vw,202px)}
+#vfDownload{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#1947ad;border:1px solid #bdcef3;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;box-shadow:0 3px 8px #12326a08}
+#vfDownload:hover{background:#e5edff}
+#vfDownload svg{width:19px;height:19px}
+.vfLinks a{display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;color:white;background:#214cbc;text-decoration:none;margin-top:14px}
+.vfLinks a+a{background:#086662}
+.vfLinks svg{width:26px;flex:none;fill:currentColor}
+.vfLinks b{font-size:17px;display:block}
+.vfLinks small{display:block;color:#fff;font-size:13px}
+.vfLinks a:hover{filter:brightness(1.1)}
+.vfLinks p{font-size:14px}
+.vfLinks details{font-size:13px;overflow-wrap:anywhere}
+.vfLinks summary{cursor:pointer;color:#204692}
+@media(max-width:380px){#vfDownload{font-size:14px;padding:10px 8px}#home h1>svg{width:120px}}
+</style>
+</head><body><header><strong><img src="assets/ball.png" width="39"><svg role="img" aria-label="VolleyFlow" viewBox="0 0 206 46" width="148" style="max-width:100%;display:block"><g transform="translate(10 1) skewX(-13)" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"><path d="M2 5L11 32L22 5 M50 5V32 M60 5V32 M83 29C63 41 61 11 76 14Q84 14 83 23H68 M91 13V26Q91 37 105 29M105 13V33Q105 45 89 40"/><ellipse cx="33" cy="23" rx="8.5" ry="9"/><g stroke="#ffda60"><path d="M116 35V8H135M116 20H131M142 5V32 M169 13L175 32L182 18L188 32L194 13"/><ellipse cx="156" cy="23" rx="8" ry="9"/></g></g></svg></strong><button id=homeNav onclick="goHome()">主页</button><button id=tmpNav onclick="temporary()">临时排阵</button><button id=teamNav onclick="teams(active,tab)">球队管理</button><button onclick="manual()">使用说明</button><button onclick="guide()">轮次规则</button><button onclick="share()">备份与导入</button><span id=tools hidden><button class=cta onclick="pdf()">↓ 导出六轮 PDF</button></span></header>
+<main id=home>
+<h1><svg role="img" aria-label="VolleyFlow" viewBox="0 0 206 46" width="202" style="max-width:100%;display:block"><g transform="translate(10 1) skewX(-13)" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"><path d="M2 5L11 32L22 5 M50 5V32 M60 5V32 M83 29C63 41 61 11 76 14Q84 14 83 23H68 M91 13V26Q91 37 105 29M105 13V33Q105 45 89 40"/><ellipse cx="33" cy="23" rx="8.5" ry="9"/><g stroke="#2454c5"><path d="M116 35V8H135M116 20H131M142 5V32 M169 13L175 32L182 18L188 32L194 13"/><ellipse cx="156" cy="23" rx="8" ry="9"/></g></g></svg>
+<button id="vfDownload" onclick="openDownloads()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>下载客户端</button>
+</h1>
+<div class=paths>
+<button onclick="temporary()"><b>临时排阵</b><span>快速编排六轮站位</span>
+<svg aria-hidden="true" viewBox="0 0 110 84" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7H105V77H5Z M5 33H105 M0 3H110"/><g fill="white"><circle cx="24" cy="20" r="5"/><circle cx="55" cy="20" r="5"/><circle cx="86" cy="20" r="5"/><circle cx="24" cy="54" r="5"/><circle cx="55" cy="60" r="5"/><circle cx="86" cy="54" r="5" fill="#ffdb68" stroke="#ffdb68"/></g></svg>
+<svg class="go" aria-hidden="true" viewBox="0 0 48 28"><path d="M2 14H44M32 3L44 14L32 25" stroke="#ffdc65" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg></button>
+<button onclick="teams(active,tab)"><b>球队管理</b><span>管理球员名单与多套阵容</span>
+<svg aria-hidden="true" viewBox="0 0 110 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="55" cy="23" r="14" stroke="#ffdb68"/><circle cx="21" cy="31" r="10"/><circle cx="89" cy="31" r="10"/><path d="M29 73Q29 46 55 46T81 73Z M19 66H3Q3 48 24 49 M91 66H107Q107 48 86 49"/></svg>
+<svg class="go" aria-hidden="true" viewBox="0 0 48 28"><path d="M2 14H44M32 3L44 14L32 25" stroke="#ffdc65" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg></button>
+</div>
+<h2>帮助与数据</h2><div class=quick>
+<button onclick="manual()"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>使用说明<i aria-hidden="true">›</i></button><button onclick="guide()"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M7 4H4V22H20V4H17M8 2H16V6H8ZM8 13L11 16L16 10"/></svg>轮次规则<i aria-hidden="true">›</i></button><button onclick="share()"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M4 14V20H20V14M12 2V15M7 10L12 15L17 10"/></svg>备份与导入<i aria-hidden="true">›</i></button></div>
+</main>
+<main id=club hidden><aside id=clubs></aside><section id=detail class=roster></section></main><main id=editor hidden><aside id=left></aside><section><nav id=tabs></nav><div id=stage></div><nav id=controls></nav></section><aside id=info></aside></main>
+<div id=saveState role=status hidden></div><dialog id=modal></dialog><article id=paper></article>
+
+
+<script src="assets/app-4a793e61e869df.js"></script></body></html>
