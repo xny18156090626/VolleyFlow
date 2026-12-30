@@ -82,6 +82,7 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 .sheet h3{margin:0 0 2mm;font-size:12pt}
 .sheet .dot{box-shadow:none}
 }
+@media screen{#home .vf-credit{display:block;text-align:right;margin:18px 3px -14px;color:#576b86;font:14px/20px "Segoe UI",system-ui,sans-serif;letter-spacing:.02em}#home .vf-credit b{font-weight:650;color:#264b88} @media(max-width:760px){#home .vf-credit{margin:16px 2px 4px}}}
 </style><link rel="stylesheet" href="assets/mobile.css">
 <link rel="manifest" href="assets/app.webmanifest"><meta name="theme-color" content="#101f40">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -118,9 +119,10 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 </div>
 <h2>帮助与数据</h2><div class=quick>
 <button onclick="manual()"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>使用说明<i aria-hidden="true">›</i></button><button onclick="guide()"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M7 4H4V22H20V4H17M8 2H16V6H8ZM8 13L11 16L16 10"/></svg>轮次规则<i aria-hidden="true">›</i></button><button onclick="share()"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M4 14V20H20V14M12 2V15M7 10L12 15L17 10"/></svg>备份与导入<i aria-hidden="true">›</i></button></div>
+<footer class="vf-credit">Powered by <b>Neil</b></footer>
 </main>
 <main id=club hidden><aside id=clubs></aside><section id=detail class=roster></section></main><main id=editor hidden><aside id=left></aside><section><nav id=tabs></nav><div id=stage></div><nav id=controls></nav></section><aside id=info></aside></main>
 <div id=saveState role=status hidden></div><dialog id=modal></dialog><article id=paper></article>
 
 
-<script src="assets/app-4a793e61e869df.js"></script></body></html>
+<script src="assets/app-019449a756687e.js"></script></body></html>
