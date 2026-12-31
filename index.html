@@ -92,7 +92,16 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 }
 @media screen{#home .vf-credit{display:block;text-align:right;margin:18px 3px -14px;color:#576b86;font:14px/20px "Segoe UI",system-ui,sans-serif;letter-spacing:.02em}#home .vf-credit b{font-weight:650;color:#264b88} @media(max-width:760px){#home .vf-credit{margin:16px 2px 4px}}}
 .dot .markText{display:block;text-align:center;line-height:1.08;white-space:nowrap;pointer-events:none;font-family:Arial,"Microsoft Yahei",sans-serif}
-#vfMarkMode{max-width:100%;min-width:0}
+#vfMarkMode{margin:4px 0 12px;font-size:14px;line-height:1.4}
+#vfMarkMode label{cursor:pointer;padding:0;display:flex;align-items:center;position:relative}
+#vfMarkMode input{accent-color:#2255bd;width:17px;height:17px;margin:0 7px 0 0}
+.vfFlags{display:flex;gap:24px;padding:0 2px 5px}.vfFlags label{min-height:36px}
+.vfPos{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:3px;background:#edf2fa;border-radius:10px;padding:3px}
+#vfMarkMode .vfPos input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.vfPos span{display:block;width:100%;padding:9px 0;text-align:center;white-space:nowrap;border-radius:8px;color:#314569}
+.vfPos input:checked+span{background:#2255bd;color:white}
+.vfPos input:disabled+span{opacity:.5}
+.vfPos input:focus-visible+span{outline:2px solid #152c60}
 </style><link rel="stylesheet" href="assets/mobile.css">
 <link rel="manifest" href="assets/app.webmanifest"><meta name="theme-color" content="#101f40">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -135,4 +144,4 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 <div id=saveState role=status hidden></div><dialog id=modal></dialog><article id=paper></article>
 
 
-<script src="assets/app-5e3f02757ef98a.js"></script></body></html>
+<script src="assets/app-53865920841596.js"></script></body></html>
