@@ -105,7 +105,7 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 </style><link rel="stylesheet" href="assets/mobile.css">
 <link rel="manifest" href="assets/app.webmanifest"><style id="vpStyle">/*prefs-start*/@media screen{
 #vprefs{padding:4px 2px 0}
-#vprefs h3{font-size:21px;margin-bottom:16px}
+#vprefs small:empty,#vresult:empty{display:none}#vprefs h3{font-size:21px;margin-bottom:16px}
 #vprefs .vrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:6px 0;border-bottom:1px solid #8da5bf35;font-weight:600}
 .vrow select{max-width:62%;font-weight:400;font-size:14px;padding:8px}
 .vrow input{width:21px;height:21px;accent-color:#235ad0}
@@ -133,7 +133,7 @@ html[lang=en] .paths span{line-height:1.3}
 }
 @media screen and (max-width:800px){
 header button#vfSettings{display:flex!important;order:0;padding:7px;min-width:34px;justify-content:center}
-#vfSettings span{display:none}
+@media(max-width:380px){html[lang=en] header strong svg{width:76px}html[lang=en] header button{padding-inline:4px!important}}
 header strong{margin-right:auto}body:has(#home:not([hidden])) header{padding:6px 9px}
 body:has(#home:not([hidden])){min-height:100dvh}
 #home{padding:clamp(7px,2dvh,20px) 13px}
@@ -206,7 +206,7 @@ html[lang=zh-TW] #detail td:nth-child(4):before{content:'兼任'}
 .vfLinks summary{cursor:pointer;color:#204692}
 @media(max-width:380px){#vfDownload{font-size:14px;padding:10px 8px}#home h1>svg{width:120px}}
 </style>
-</head><body><header><strong><img src="assets/ball.png" width="39"><svg role="img" aria-label="VolleyFlow" viewBox="0 0 206 46" width="148" style="max-width:100%;display:block"><g transform="translate(10 1) skewX(-13)" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"><path d="M2 5L11 32L22 5 M50 5V32 M60 5V32 M83 29C63 41 61 11 76 14Q84 14 83 23H68 M91 13V26Q91 37 105 29M105 13V33Q105 45 89 40"/><ellipse cx="33" cy="23" rx="8.5" ry="9"/><g stroke="#ffda60"><path d="M116 35V8H135M116 20H131M142 5V32 M169 13L175 32L182 18L188 32L194 13"/><ellipse cx="156" cy="23" rx="8" ry="9"/></g></g></svg></strong><button id=homeNav onclick="goHome()">主页</button><button id=tmpNav onclick="temporary()">临时排阵</button><button id=teamNav onclick="teams(active,tab)">球队管理</button><button onclick="manual()">使用说明</button><button onclick="guide()">轮次规则</button><button onclick="share()">备份与导入</button><button id="vfSettings" onclick="VF.settings()" aria-label="设置"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>设置</span></button><span id=tools hidden><button class=cta onclick="pdf()">↓ 导出六轮 PDF</button></span></header>
+</head><body><header><strong><img src="assets/ball.png" width="39"><svg role="img" aria-label="VolleyFlow" viewBox="0 0 206 46" width="148" style="max-width:100%;display:block"><g transform="translate(10 1) skewX(-13)" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"><path d="M2 5L11 32L22 5 M50 5V32 M60 5V32 M83 29C63 41 61 11 76 14Q84 14 83 23H68 M91 13V26Q91 37 105 29M105 13V33Q105 45 89 40"/><ellipse cx="33" cy="23" rx="8.5" ry="9"/><g stroke="#ffda60"><path d="M116 35V8H135M116 20H131M142 5V32 M169 13L175 32L182 18L188 32L194 13"/><ellipse cx="156" cy="23" rx="8" ry="9"/></g></g></svg></strong><button id=homeNav onclick="goHome()">主页</button><button id=tmpNav onclick="temporary()">临时排阵</button><button id=teamNav onclick="teams(active,tab)">球队管理</button><button onclick="manual()">使用说明</button><button onclick="guide()">轮次规则</button><button onclick="share()">备份与导入</button><button id="vfSettings" onclick="VF.settings()" aria-label="设置">设置</button><span id=tools hidden><button class=cta onclick="pdf()">↓ 导出六轮 PDF</button></span></header>
 <main id=home>
 <h1><svg role="img" aria-label="VolleyFlow" viewBox="0 0 206 46" width="202" style="max-width:100%;display:block"><g transform="translate(10 1) skewX(-13)" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"><path d="M2 5L11 32L22 5 M50 5V32 M60 5V32 M83 29C63 41 61 11 76 14Q84 14 83 23H68 M91 13V26Q91 37 105 29M105 13V33Q105 45 89 40"/><ellipse cx="33" cy="23" rx="8.5" ry="9"/><g stroke="#2454c5"><path d="M116 35V8H135M116 20H131M142 5V32 M169 13L175 32L182 18L188 32L194 13"/><ellipse cx="156" cy="23" rx="8" ry="9"/></g></g></svg>
 <button id="vfDownload" onclick="openDownloads()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>下载客户端</button>
@@ -227,4 +227,4 @@ html[lang=zh-TW] #detail td:nth-child(4):before{content:'兼任'}
 <div id=saveState role=status hidden></div><dialog id=modal></dialog><article id=paper></article>
 
 
-<script src="assets/app-907c49f83705ed.js"></script></body></html>
+<script src="assets/app-e3003c90be7b82.js"></script></body></html>
