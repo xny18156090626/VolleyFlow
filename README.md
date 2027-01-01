@@ -2,7 +2,7 @@
 
 一套阵容排六轮。临时组队时，可以直接拖动球员试站位。固定球队可以保存名单、安排替补，为不同对手准备多套方案。
 
-**[打开网页版](https://xny18156090626.github.io/VolleyFlow/)**　·　[下载 Windows 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow-Windows.zip?build=20200)　·　[下载 Android 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow.apk?build=20200)
+**[打开网页版](https://xny18156090626.github.io/VolleyFlow/)**　·　[下载 Windows 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow-Windows.zip?build=20201)　·　[下载 Android 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow.apk?build=20201)
 
 无需注册。方案保存在当前设备或浏览器里，换设备前请先导出备份。
 
@@ -12,7 +12,7 @@
 
 ## 先排一轮接发
 
-1. 打开「临时排阵」，点「编辑阵容」。第一次试用可以保留默认的 5-1，不填姓名也能看站位。
+1. 打开「临时排阵」，点「编辑阵容」。手机端入口在「场上名单」右侧，可在弹窗里点「从球队选人」填入姓名和号码。第一次试用可以保留默认的 5-1，不填姓名也能看站位。
 2. 选 **R1 → 接发**。面向球网，图上方是球网，下方是底线。圆点里的字母表示职责，右上角数字表示轮转号位。
 3. 拖动圆点调整站位。若出现相对站位冲突，切到「本位」对照前后排和左右顺序，再回「接发」调整。
 4. 点「演示换位」查看接发转进攻的过程，再点「六轮总览」对照其他轮次。点任意一张图即可继续编辑该轮。
