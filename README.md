@@ -2,7 +2,7 @@
 
 一套阵容排六轮。临时组队时，可以直接拖动球员试站位。固定球队可以保存名单、安排替补，为不同对手准备多套方案。
 
-**[打开网页版](https://xny18156090626.github.io/VolleyFlow/)**　·　[下载 Windows 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow-Windows.zip)　·　[下载 Android 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow.apk)
+**[打开网页版](https://xny18156090626.github.io/VolleyFlow/)**　·　[下载 Windows 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow-Windows.zip?build=20200)　·　[下载 Android 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow.apk?build=20200)
 
 无需注册。方案保存在当前设备或浏览器里，换设备前请先导出备份。
 
@@ -59,7 +59,7 @@
 ## 安装与常见问题
 
 - **Windows 64 位**　完整解压 ZIP，进入 VolleyFlow 文件夹，双击 VolleyFlow.exe。请保留旁边的 DLL。若提示缺少 WebView2，可从 [Microsoft 官网](https://developer.microsoft.com/microsoft-edge/webview2/)安装运行时。
-- **Android 2.1.2**　用系统浏览器下载 APK，打开文件并按系统提示安装。更新前建议先导出完整备份。若提示签名冲突，请先保留旧版和数据，联系开发者。
+- **Android 2.2.0**　用系统浏览器下载 APK，打开文件并按系统提示安装。更新前建议先导出完整备份。若提示签名冲突，请先保留旧版和数据，联系开发者。
 - **支持苹果设备吗？**　VolleyFlow 目前尚未完成对苹果生态（iPhone、iPad 和 Mac）的适配，敬请期待后续更新。
 - **断网能用吗？**　首次打开网页版需联网。在「使用说明」中确认「离线就绪」后可尝试断网使用。下载安装包仍需联网。
 - **为什么换个浏览器就没有方案了？**　不同浏览器、主屏幕应用和客户端可能使用不同的本地存储，不会自动同步。清除网站数据、退出无痕模式或卸载应用可能丢失记录，请定期导出完整备份。
@@ -72,6 +72,8 @@
 2.1.2 起，启动时可通过 GitHub Pages 检查版本，不发送球员或方案数据。可关闭自动检查，也可手动检查。网络不可用不影响本地排阵。首次升级请从本页下载，Windows 解压新版后运行，Android 保留原应用并覆盖安装。更新前建议导出完整备份。
 
 ## 发布记录
+
+- **2.2.0**　使用说明支持直接访问官网和 GitHub 仓库，保留地址复制。下载链接加入构建号，减少浏览器复用旧文件的情况。
 
 - **2.1.2**　新增设置和更新提示，手机首页按屏幕高度调整。
 
