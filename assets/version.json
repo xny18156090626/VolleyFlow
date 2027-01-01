@@ -1,1 +1,1 @@
-{"version":"2.1.2","build":20110,"notes":{"zh-CN":"顶部入口改为「设置」，精简设置页面。","zh-TW":"頂部入口改為「設定」，精簡設定頁面。","en":"Settings now has a text label and a simpler layout."}}
+{"version":"2.1.2","build":20111,"notes":{"zh-CN":"使用说明的「保存与分享」新增卸载前备份提醒。Android 请直接覆盖安装，不要先卸载。","zh-TW":"使用說明的「儲存與分享」新增解除安裝前備份提醒。Android 請直接更新，勿先解除安裝。","en":"Added backup guidance to Save & share. Update Android in place without uninstalling."}}
