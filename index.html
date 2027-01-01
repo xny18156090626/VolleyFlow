@@ -103,7 +103,90 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 .vfPos input:disabled+span{opacity:.5}
 .vfPos input:focus-visible+span{outline:2px solid #152c60}
 </style><link rel="stylesheet" href="assets/mobile.css">
-<link rel="manifest" href="assets/app.webmanifest"><meta name="theme-color" content="#101f40">
+<link rel="manifest" href="assets/app.webmanifest"><style id="vpStyle">/*prefs-start*/@media screen{
+#vprefs{padding:4px 2px 0}
+#vprefs h3{font-size:21px;margin-bottom:16px}
+#vprefs .vrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:6px 0;border-bottom:1px solid #8da5bf35;font-weight:600}
+.vrow select{max-width:62%;font-weight:400;font-size:14px;padding:8px}
+.vrow input{width:21px;height:21px;accent-color:#235ad0}
+#vprefs small,#vresult{display:block;margin:6px 0;line-height:1.55}
+#vfCheck,#vfReminder{width:100%;margin:9px 0}
+#vfSettings{display:flex;align-items:center;gap:6px}
+.updateDot:after{content:'';background:#ffce49;border-radius:50%;width:8px;height:8px}
+.night{color-scheme:dark}
+.night body,.night header{background:#0c1526;color:#e7efff}
+.night :is(aside,section,dialog,#saveState,.mini,.swap,.entry,#detail tr){background:#152339!important;color:#edf3ff;border-color:#304461}
+.night :is(button,input,textarea,select,.vfPos,#vfDownload):not(.on):not(.cta):not(.paths button){background:#203552!important;color:#deebff!important;border-color:#3b5272!important}
+.night :is(button.on,.on,.vfPos input:checked+span,#left hr~button.on){background:#3066d5!important;color:white!important}
+.night :is(dialog b,dialog p,small,.muted,.vfPos span,#home .vf-credit,#home .vf-credit b,#vfMarkMode div[style],#detail td:before){color:#bdcde6!important}
+.night :is(hr,td,th){border-color:#344761}
+.night .good,.night small.good{color:#68e1c1!important}
+.night .warn,.night small.warn{color:#ff9b9b!important}
+.night .quick button:first-child{color:#98c3ff!important}
+.night .quick button:nth-child(2){color:#78e0d2!important}
+.night .quick button:last-child{color:#ffda80!important}
+.night header button.active{box-shadow:inset 0 -3px #ffcf52}
+
+html[lang=en] header button{padding-inline:8px}
+html[lang=en] .paths b{letter-spacing:0}
+html[lang=en] .paths span{line-height:1.3}
+}
+@media screen and (max-width:800px){
+header button#vfSettings{display:flex!important;order:0;padding:7px;min-width:34px;justify-content:center}
+#vfSettings span{display:none}
+header strong{margin-right:auto}body:has(#home:not([hidden])) header{padding:6px 9px}
+body:has(#home:not([hidden])){min-height:100dvh}
+#home{padding:clamp(7px,2dvh,20px) 13px}
+#home h1{margin:0 0 1.6dvh;gap:4px}
+#home h1>svg{width:min(42vw,166px)}
+#home h1 #vfDownload{padding:8px 9px;font-size:13px}
+#home h2{margin:2.1dvh 0 1.2dvh;font-size:16px}
+#home .paths,#home .quick{gap:clamp(6px,1.3dvh,12px)}
+#home .paths button{padding:clamp(12px,2.4dvh,22px) 17px}
+#home .paths .go{margin-top:1.5dvh;width:38px}
+#home .quick button{padding:clamp(6px,1.65dvh,14px) 15px}
+#home .vf-credit{margin:1.4dvh 0 0}
+#home .paths span{margin-top:5px}
+#home .paths b{font-size:20px}
+#home .paths svg:not(.go){width:20vw;max-width:85px}
+html[lang=en] #mobileActions.temporary{grid-template-columns:1fr auto auto auto}
+html[lang=en] #mobileActions button{font-size:12px;padding:3px}
+html[lang=en] #tabs button{font-size:12px}
+html[lang=en] #left>hr+h3{font-size:13px}
+}
+@media screen and (max-width:800px) and (max-height:690px){
+#home .paths .go{display:none}
+#home .paths button{padding:12px 14px}
+#home .quick button{padding:7px 14px}
+#home .paths b{font-size:18px}
+#home .paths span{font-size:13px}
+#home h1>svg{max-height:34px}
+}
+@media screen and (max-width:355px){
+header strong svg{width:83px}
+header button{padding-inline:5px}
+#home .paths span{font-size:12px}
+#home h1 #vfDownload{font-size:12px;padding-inline:6px}
+}
+@media screen{
+.night #home h1 svg g[stroke]{stroke:#8cb6ff}
+.night #home .quick button:nth-child(1){color:#b9d4ff!important;background:#192e51!important}
+.night #home .quick button:nth-child(2){color:#99ecdb!important;background:#133738!important}
+.night #home .quick button:nth-child(3){color:#ffdb92!important;background:#3b3023!important}
+.night :is(.swap h3,#info button:last-child,.vf-credit,.muted,th){color:#bed1eb!important}
+.night .vfLinks a :is(b,small){color:white!important}
+.night .vfLinks summary{color:#a4caff}
+.night .vfLinks code{color:#cadfff;background:#243552}
+html[lang=en] #detail td:nth-child(4):before{content:'Secondary'}
+html[lang=zh-TW] #detail td:nth-child(4):before{content:'兼任'}
+}
+@media screen and (max-width:800px) and (max-height:620px){
+#home:has(#vfReminder) h2{margin:6px 0}
+#home:has(#vfReminder) .vf-credit{margin:3px}
+#home:has(#vfReminder) .quick{gap:4px}
+#home:has(#vfReminder) .paths button{padding:8px 12px}
+}
+/*prefs-end*/</style><meta name="theme-color" content="#101f40">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VolleyFlow">
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png"><style>
@@ -123,7 +206,7 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 .vfLinks summary{cursor:pointer;color:#204692}
 @media(max-width:380px){#vfDownload{font-size:14px;padding:10px 8px}#home h1>svg{width:120px}}
 </style>
-</head><body><header><strong><img src="assets/ball.png" width="39"><svg role="img" aria-label="VolleyFlow" viewBox="0 0 206 46" width="148" style="max-width:100%;display:block"><g transform="translate(10 1) skewX(-13)" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"><path d="M2 5L11 32L22 5 M50 5V32 M60 5V32 M83 29C63 41 61 11 76 14Q84 14 83 23H68 M91 13V26Q91 37 105 29M105 13V33Q105 45 89 40"/><ellipse cx="33" cy="23" rx="8.5" ry="9"/><g stroke="#ffda60"><path d="M116 35V8H135M116 20H131M142 5V32 M169 13L175 32L182 18L188 32L194 13"/><ellipse cx="156" cy="23" rx="8" ry="9"/></g></g></svg></strong><button id=homeNav onclick="goHome()">主页</button><button id=tmpNav onclick="temporary()">临时排阵</button><button id=teamNav onclick="teams(active,tab)">球队管理</button><button onclick="manual()">使用说明</button><button onclick="guide()">轮次规则</button><button onclick="share()">备份与导入</button><span id=tools hidden><button class=cta onclick="pdf()">↓ 导出六轮 PDF</button></span></header>
+</head><body><header><strong><img src="assets/ball.png" width="39"><svg role="img" aria-label="VolleyFlow" viewBox="0 0 206 46" width="148" style="max-width:100%;display:block"><g transform="translate(10 1) skewX(-13)" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"><path d="M2 5L11 32L22 5 M50 5V32 M60 5V32 M83 29C63 41 61 11 76 14Q84 14 83 23H68 M91 13V26Q91 37 105 29M105 13V33Q105 45 89 40"/><ellipse cx="33" cy="23" rx="8.5" ry="9"/><g stroke="#ffda60"><path d="M116 35V8H135M116 20H131M142 5V32 M169 13L175 32L182 18L188 32L194 13"/><ellipse cx="156" cy="23" rx="8" ry="9"/></g></g></svg></strong><button id=homeNav onclick="goHome()">主页</button><button id=tmpNav onclick="temporary()">临时排阵</button><button id=teamNav onclick="teams(active,tab)">球队管理</button><button onclick="manual()">使用说明</button><button onclick="guide()">轮次规则</button><button onclick="share()">备份与导入</button><button id="vfSettings" onclick="VF.settings()" aria-label="设置"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>设置</span></button><span id=tools hidden><button class=cta onclick="pdf()">↓ 导出六轮 PDF</button></span></header>
 <main id=home>
 <h1><svg role="img" aria-label="VolleyFlow" viewBox="0 0 206 46" width="202" style="max-width:100%;display:block"><g transform="translate(10 1) skewX(-13)" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"><path d="M2 5L11 32L22 5 M50 5V32 M60 5V32 M83 29C63 41 61 11 76 14Q84 14 83 23H68 M91 13V26Q91 37 105 29M105 13V33Q105 45 89 40"/><ellipse cx="33" cy="23" rx="8.5" ry="9"/><g stroke="#2454c5"><path d="M116 35V8H135M116 20H131M142 5V32 M169 13L175 32L182 18L188 32L194 13"/><ellipse cx="156" cy="23" rx="8" ry="9"/></g></g></svg>
 <button id="vfDownload" onclick="openDownloads()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>下载客户端</button>
@@ -144,4 +227,4 @@ body:has(#home:not([hidden])){display:flex;flex-direction:column;min-height:100v
 <div id=saveState role=status hidden></div><dialog id=modal></dialog><article id=paper></article>
 
 
-<script src="assets/app-8211c499751509.js"></script></body></html>
+<script src="assets/app-632144ac6c8f69.js"></script></body></html>
