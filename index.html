@@ -204,8 +204,8 @@ dialog .uninstallNote b{color:#923d08}
 .vfAddress a{display:flex;align-items:center;min-height:40px;font-weight:650;color:#1949ae;text-decoration:underline;text-underline-offset:4px;line-height:1.4}
 .night .vfAddress a{color:#a6cbff}
 
-#info .resetAction button{background:#fff1e6!important;color:#993c12!important;border:1px solid #f2b893!important}
-.night #info .resetAction button{background:#492d22!important;color:#ffcfab!important;border-color:#955637!important}
+#info #vfReset{background:#bd4809!important;color:#ffffff!important;border:1px solid #bd4809!important}
+.night #info #vfReset{background:#ffac66!important;color:#351707!important;border-color:#ffac66!important}
 #modal .sixTabs{clear:both;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(3px,1vw,9px);margin:12px 0}
 #modal .sixTabs button{margin:0;min-width:0;padding:8px 1px;font-size:clamp(13px,3.7vw,16px)}
 #modal .mini,#modal .mini *{touch-action:pan-y pinch-zoom}
@@ -214,6 +214,13 @@ dialog .uninstallNote b{color:#923d08}
 #modal[open].wide,#modal[open]{max-height:86dvh}
 html[lang=en] #modal .sixTabs button{font-size:clamp(10px,3vw,14px)}
 }
+
+#vfTransfer:not([hidden]){margin:14px 0 4px;padding:14px;border-radius:12px;background:#3164d510;text-align:left}
+#vfTransfer progress:not([hidden]){display:block;width:100%;height:10px;margin:0 0 9px;appearance:none;border:none;border-radius:9px;overflow:hidden;accent-color:#3064db}
+#vfTransfer progress::-webkit-progress-bar{background:#829bcc38}
+#vfTransfer progress::-webkit-progress-value{background:linear-gradient(90deg,#2658d2,#079590);border-radius:9px}
+#vfTransfer progress:indeterminate{appearance:auto}
+#vfTransfer small{color:inherit;font-size:13px;font-variant-numeric:tabular-nums}
 /*prefs-end*/</style><meta name="theme-color" content="#101f40">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VolleyFlow">
@@ -255,4 +262,4 @@ html[lang=en] #modal .sixTabs button{font-size:clamp(10px,3vw,14px)}
 <div id=saveState role=status hidden></div><dialog id=modal></dialog><article id=paper></article>
 
 
-<script src="assets/app-723795eceaff43.js"></script></body></html>
+<script src="assets/app-a268b0ffe379fa.js"></script></body></html>
