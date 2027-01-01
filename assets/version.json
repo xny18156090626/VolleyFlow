@@ -1,1 +1,1 @@
-{"version":"2.1.2","build":20112,"notes":{"zh-CN":"手机排阵页可在球场下方直接导出六轮 PDF。移除手机菜单，排阵页顶部新增「导出方案」入口。","zh-TW":"手機排陣頁可在球場下方直接匯出六輪 PDF。移除手機選單，排陣頁頂部新增「導出方案」入口。","en":"Export a six-rotation PDF below the court. The mobile menu is gone. Use Export plan in the editor header."}}
+{"version":"2.1.2","build":20113,"notes":{"zh-CN":"使用说明新增官网和 GitHub 仓库地址，可一键复制。","zh-TW":"使用說明新增官網和 GitHub 儲存庫網址，可一鍵複製。","en":"Copy the website and GitHub repository links from the user guide."}}
