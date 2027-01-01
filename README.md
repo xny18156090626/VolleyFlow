@@ -2,7 +2,7 @@
 
 一套阵容排六轮。临时组队时，可以直接拖动球员试站位。固定球队可以保存名单、安排替补，为不同对手准备多套方案。
 
-**[打开网页版](https://xny18156090626.github.io/VolleyFlow/)**　·　[下载 Windows 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow-Windows.zip?build=20204)　·　[下载 Android 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow.apk?build=20204)
+**[打开网页版](https://xny18156090626.github.io/VolleyFlow/)**　·　[下载 Windows 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow-Windows.zip?build=20205)　·　[下载 Android 版](https://xny18156090626.github.io/VolleyFlow/downloads/VolleyFlow.apk?build=20205)
 
 无需注册。方案保存在当前设备或浏览器里，换设备前请先导出备份。
 
@@ -73,7 +73,7 @@
 
 ## 发布记录
 
-- **2.2.0**　使用说明支持直接访问官网和 GitHub 仓库，保留地址复制。下载链接加入构建号，减少浏览器复用旧文件的情况。
+- **2.2.0**　使用说明支持直接访问官网和 GitHub 仓库，保留地址复制。优化下载链接，减少浏览器复用旧文件的情况。
 
 - **2.1.2**　新增设置和更新提示，手机首页按屏幕高度调整。
 
