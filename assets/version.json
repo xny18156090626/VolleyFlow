@@ -1,1 +1,1 @@
-{"version":"2.1.2","build":20111,"notes":{"zh-CN":"使用说明的「保存与分享」新增卸载前备份提醒。Android 请直接覆盖安装，不要先卸载。","zh-TW":"使用說明的「儲存與分享」新增解除安裝前備份提醒。Android 請直接更新，勿先解除安裝。","en":"Added backup guidance to Save & share. Update Android in place without uninstalling."}}
+{"version":"2.1.2","build":20112,"notes":{"zh-CN":"手机排阵页可在球场下方直接导出六轮 PDF。移除手机菜单，排阵页顶部新增「导出方案」入口。","zh-TW":"手機排陣頁可在球場下方直接匯出六輪 PDF。移除手機選單，排陣頁頂部新增「導出方案」入口。","en":"Export a six-rotation PDF below the court. The mobile menu is gone. Use Export plan in the editor header."}}
